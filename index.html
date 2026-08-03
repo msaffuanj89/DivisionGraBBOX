@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Division GraBBOX</title>
+    <link rel="stylesheet" href="./styles.css?v=20260803-0818" />
+    <style>
+      [hidden],
+      .admin-login-card:not([hidden]) ~ .admin-dashboard {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="loading-screen" id="loadingScreen" aria-label="Memuatkan Division GraBBOX">
+      <div class="loading-card">
+        <img src="./assets/loading-logo.png" alt="Logo Division GraBBOX" />
+        <h1>Division GraBBOX</h1>
+        <p>Gunakan komputer untuk paparan terbaik</p>
+        <div class="loading-dots" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-screen" id="authScreen" aria-label="Division GraBBOX log masuk">
+      <div class="auth-shell">
+        <div class="auth-brand">
+          <p>Division GraBBOX</p>
+          <h1>Masuk ke aplikasi</h1>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Pilihan masuk">
+            <button class="is-active" type="button" data-auth-tab="register">Pendaftaran</button>
+            <button type="button" data-auth-tab="user">Log In Pengguna</button>
+            <button type="button" data-auth-tab="admin">Log In Pentadbir</button>
+          </div>
+
+          <form class="auth-panel is-active" id="registerPanel" data-auth-panel="register">
+            <h2>Pendaftaran</h2>
+            <label>
+              <span>Nama Penuh</span>
+              <input id="registerName" class="uppercase-input" type="text" autocomplete="name" required />
+            </label>
+            <label>
+              <span>Institusi</span>
+              <input id="registerInstitution" class="uppercase-input" type="text" autocomplete="organization" required />
+            </label>
+            <label>
+              <span>Alamat Emel</span>
+              <input id="registerEmail" class="email-input" type="email" autocomplete="email" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input id="registerPassword" type="password" autocomplete="new-password" required />
+            </label>
+            <label>
+              <span>Sahkan Password</span>
+              <input id="registerConfirmPassword" type="password" autocomplete="new-password" required />
+            </label>
+            <button class="auth-primary" type="submit">Daftar</button>
+            <p class="auth-message" id="registerMessage" aria-live="polite"></p>
+          </form>
+
+          <form class="auth-panel" id="userLoginPanel" data-auth-panel="user">
+            <h2>Log In Pengguna</h2>
+            <label>
+              <span>Alamat Emel</span>
+              <input id="userEmail" class="email-input" type="email" autocomplete="email" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input id="userPassword" type="password" autocomplete="current-password" required />
+            </label>
+            <button class="auth-primary" type="submit">Log In</button>
+            <p class="auth-message" id="userLoginMessage" aria-live="polite"></p>
+          </form>
+
+          <section class="auth-panel" id="adminPanel" data-auth-panel="admin">
+            <form id="adminLoginForm" class="admin-login-card">
+              <h2>Log masuk pentadbir</h2>
+              <p>Akses akan disahkan berdasarkan peranan akaun.</p>
+              <label>
+                <span>Emel</span>
+                <input id="adminEmail" class="email-input" type="email" autocomplete="email" required />
+              </label>
+              <label>
+                <span>Password</span>
+                <input id="adminPassword" type="password" autocomplete="current-password" required />
+              </label>
+              <button class="auth-primary admin-login-button" type="submit">Log masuk sebagai pentadbir</button>
+              <button class="auth-light admin-back-button" type="button" id="adminBackButton">Kembali ke log masuk pengguna</button>
+              <p class="auth-message" id="adminLoginMessage" aria-live="polite"></p>
+            </form>
+
+            <div class="admin-dashboard" id="adminDashboard" hidden>
+              <div class="admin-header">
+                <h2>Panel Pentadbir</h2>
+                <button class="auth-light" type="button" id="adminLogoutButton">Keluar</button>
+              </div>
+              <div class="admin-stats" aria-label="Ringkasan pengguna">
+                <div>
+                  <span>Pengguna</span>
+                  <strong id="adminTotalUsers">0</strong>
+                </div>
+                <div>
+                  <span>Sesi penggunaan</span>
+                  <strong id="adminPendingUsers">0</strong>
+                </div>
+                <div>
+                  <span>Aktif 7 hari</span>
+                  <strong id="adminVerifiedUsers">0</strong>
+                </div>
+              </div>
+              <div class="admin-tools">
+                <input id="adminSearch" type="search" placeholder="Cari nama, institusi atau emel" />
+              </div>
+              <div class="admin-list" id="adminUsersList"></div>
+              <p class="admin-note">Data pengguna dikemas kini daripada Firebase.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <main class="app-shell is-hidden" id="appShell">
+      <div class="session-bar" id="sessionBar">
+        <strong>Division GraBBOX</strong>
+        <span id="sessionUserText"></span>
+        <button type="button" id="logoutButton">Log Keluar</button>
+      </div>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="appName"></p>
+          <h1></h1>
+        </div>
+        <p class="instruction"></p>
+      </header>
+
+      <section class="question-panel" id="questionPanel" aria-label="Masukkan soalan bahagi">
+        <label>
+          <span id="dividendLabel">Nombor dibahagi</span>
+          <input id="dividendInput" type="text" inputmode="numeric" value="42" maxlength="3" required />
+        </label>
+        <label>
+          <span id="divisorLabel">Pembahagi</span>
+          <input id="divisorInput" type="text" inputmode="numeric" value="3" maxlength="2" required />
+        </label>
+        <button class="primary-button" type="button" id="startButton">Mula</button>
+        <button class="secondary-button" type="button" id="resetButton">Set Semula</button>
+        <button class="secondary-button" type="button" id="newQuestionButton">Soalan Baru</button>
+        <button class="secondary-button language-button" type="button" id="languageToggleButton">BM/EN</button>
+        <button class="secondary-button icon-button" type="button" id="magnifierButton" aria-label="Kanta pembesar" aria-pressed="false" title="Kanta pembesar">
+          <span class="magnifier-icon" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <p class="error-text" id="errorText" aria-live="polite"></p>
+
+      <section class="problem-strip">
+        <strong id="questionText">42 ÷ 3 = ?</strong>
+        <span id="phaseText"></span>
+      </section>
+
+      <section class="workspace" id="workspacePanel" aria-label="Ruang aktiviti bahagi">
+        <section class="visual-side" id="visualPanel" aria-label="Perwakilan visual">
+          <section class="place-panel" id="placePanel" aria-label="Perwakilan nilai tempat">
+            <div class="place-column">
+              <h2 id="tensHeading">Puluh</h2>
+              <div class="dot-pool" id="tensPool" aria-label="Bulatan puluh"></div>
+            </div>
+            <div class="place-column">
+              <h2 id="onesHeading">Sa</h2>
+              <div class="dot-pool" id="onesPool" aria-label="Bulatan sa"></div>
+            </div>
+          </section>
+
+          <div class="action-row">
+            <button class="regroup-button" type="button" id="regroupButton">
+              Tukar Puluh ke Sa
+            </button>
+            <p id="hintText" aria-live="polite"></p>
+          </div>
+
+          <section class="groups-panel" id="groupsPanel" aria-label="Kumpulan yang siap">
+            <div>
+              <span id="tensGroupLabel">Kumpulan puluh</span>
+              <strong id="tensGroupText">0</strong>
+            </div>
+            <div>
+              <span id="onesGroupLabel">Kumpulan sa</span>
+              <strong id="onesGroupText">0</strong>
+            </div>
+            <div class="current-group" id="currentGroup" aria-label="Kumpulan semasa"></div>
+          </section>
+        </section>
+
+        <aside class="algorithm-panel" id="algorithmPanel" aria-label="Pengiraan">
+          <h2 id="algorithmTitle">Pengiraan</h2>
+          <div class="long-division-card" id="algorithmQuestion">
+            <div class="algorithm-scale-box">
+              <div class="algorithm-scale-inner">
+                <div class="quotient-boxes">
+                  <div class="algo-box" id="quotientTensBox"></div>
+                  <div class="algo-box" id="quotientOnesBox"></div>
+                </div>
+                <div class="division-work">
+                  <div class="divisor-number" id="algoDivisor">3</div>
+                  <div class="bracket"></div>
+                  <div class="dividend-digits">
+                    <span id="algoDividendTens">3</span>
+                    <span id="algoDividendOnes">3</span>
+                  </div>
+                  <div class="minus tens-minus">-</div>
+                  <div class="algo-box small-box tens-product" id="tensProductBox"></div>
+                  <div class="work-line tens-line"></div>
+                  <div class="algo-box small-box tens-remainder" id="tensRemainderBox"></div>
+                  <div class="bring-down" id="bringDownArrow">↓</div>
+                  <div class="algo-box small-box brought-ones" id="broughtOnesBox"></div>
+                  <div class="minus ones-minus">-</div>
+                  <div class="algo-number ones-product" id="onesProductBox"></div>
+                  <div class="work-line ones-line"></div>
+                  <div class="baki-label" id="bakiLabel">Baki</div>
+                  <div class="algo-number final-remainder" id="finalRemainderBox"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section class="status-panel" id="statusPanel" aria-label="Status semasa">
+            <div>
+              <span id="distributedLabel">Sudah diagih</span>
+              <strong id="distributedText">0</strong>
+            </div>
+            <div>
+              <span id="remainderLabel">Baki semasa</span>
+              <strong id="remainderText">0</strong>
+            </div>
+            <div>
+              <span id="answerLabel">Jawapan</span>
+              <strong id="answerText">?</strong>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore-compat.js"></script>
+    <script src="./firebase-config.js?v=20260802-1905"></script>
+    <script src="./app.js?v=20260803-0818"></script>
+    <script>
+      window.getFirebaseErrorMessage = function getFirebaseErrorMessage(error) {
+        const code = error?.code || "";
+        const message = error?.message || "";
+
+        if (code.includes("email-already-in-use")) return "Emel ini sudah didaftarkan. Sila log in.";
+        if (code.includes("invalid-email")) return "Alamat emel tidak sah.";
+        if (code.includes("weak-password")) return "Password terlalu lemah. Gunakan sekurang-kurangnya 6 aksara.";
+        if (code.includes("wrong-password") || code.includes("invalid-credential") || code.includes("user-not-found")) {
+          return "Emel atau password tidak tepat.";
+        }
+        if (code.includes("permission-denied")) {
+          return "Akses Firebase ditolak. Semak Firestore rules dan status pentadbir.";
+        }
+        if (code.includes("unauthorized-domain")) {
+          return "Domain GitHub Pages belum dibenarkan. Tambah msaffuanj89.github.io di Authentication > Settings > Authorized domains.";
+        }
+        if (code.includes("operation-not-allowed")) {
+          return "Email/Password belum diaktifkan di Firebase Authentication.";
+        }
+        if (code.includes("network-request-failed")) {
+          return "Sambungan internet tidak stabil. Cuba semula selepas internet aktif.";
+        }
+        if (code.includes("invalid-api-key") || code.includes("app-not-authorized")) {
+          return "Firebase config tidak sepadan dengan projek ini. Semak firebase-config.js.";
+        }
+        if (code.includes("api-key-not-valid")) {
+          return "API key Firebase tidak sah. Salin semula apiKey daripada Firebase Project settings.";
+        }
+
+        return code
+          ? `Ralat Firebase berlaku (${code}). ${message}`
+          : `Ralat Firebase berlaku. ${message}`;
+      };
+    </script>
+    <script src="./admin-dashboard-ui.js?v=20260803-0818"></script>
+  </body>
+</html>
